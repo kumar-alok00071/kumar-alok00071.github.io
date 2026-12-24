@@ -262,8 +262,9 @@
     if (contactForm) {
         const CONTACT_EMAIL = 'kumar.alok00071@gmail.com';
         const WHATSAPP_NUMBER = '919315444804';
+        // Live Google Apps Script API (saves backup to Google Sheets + emails kumar.alok00071@gmail.com + returns whatsapp_url)
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyTLdT1QYXaEt4gHRLVfx_JnhBg8tpq2i7rvpjPNyBS65ajJ2BurYhTwKSF8zzE3twZyg/exec';
         // Optional: once your Laravel app is deployed, set this to e.g. 'https://your-domain.com/api/enquiries'
-        // to use your own Laravel backend API (DB save + SMTP email + backend WhatsApp URL) instead of FormSubmit.
         const LARAVEL_API_URL = '';
         const statusEl = document.getElementById('form-status');
         const errorEl = document.getElementById('form-error');
@@ -384,7 +385,54 @@
                 return;
             }
 
-            // Default zero-backend mode: let the browser submit natively via hidden iframe
+            // Primary mode: Google Apps Script Web App (saves to Google Sheet + sends real Gmail + returns whatsapp_url)
+            if (GOOGLE_SCRIPT_URL) {
+                e.preventDefault();
+                submitBtn.disabled = true;
+                submitLabel.textContent = 'Sending...';
+                statusEl.innerHTML = '<strong>Sending your enquiry…</strong> Please wait a moment.';
+                statusEl.hidden = false;
+                statusEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+                const params = new URLSearchParams();
+                params.append('name', name);
+                params.append('email', email);
+                params.append('company', company || 'Not specified');
+                params.append('opportunity', opportunity || 'Not specified');
+                params.append('message', message);
+
+                try {
+                    const res = await fetch(GOOGLE_SCRIPT_URL, {
+                        method: 'POST',
+                        body: params
+                    });
+                    const payload = await res.json().catch(function () { return {}; });
+                    if (!res.ok || payload.ok === false) {
+                        throw new Error(payload.message || 'Email API returned an error.');
+                    }
+                    const finalWaUrl = payload.whatsapp_url || waUrl;
+                    statusEl.innerHTML =
+                        '<strong>Message sent successfully!</strong> Thank you, ' + esc(name) + ' — your enquiry has been emailed to Alok and saved.<br>' +
+                        '<a class="wa-followup" href="' + esc(finalWaUrl) + '" target="_blank" rel="noopener noreferrer">Send a copy on WhatsApp ↗</a>';
+                    statusEl.hidden = false;
+                    statusEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    contactForm.reset();
+                    window.open(finalWaUrl, '_blank', 'noopener,noreferrer');
+                } catch (err) {
+                    statusEl.hidden = true;
+                    errorEl.innerHTML =
+                        '<strong>Could not reach the email API right now.</strong> Send your pre-filled message directly:<br>' +
+                        '<a class="wa-followup" href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer">Send via WhatsApp ↗</a>';
+                    errorEl.hidden = false;
+                    errorEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                } finally {
+                    submitBtn.disabled = false;
+                    submitLabel.textContent = 'Send enquiry';
+                }
+                return;
+            }
+
+            // Default fallback mode: native hidden-iframe POST to FormSubmit
             // to https://formsubmit.co/kumar.alok00071@gmail.com (avoids AJAX/CORS hangs),
             // show an immediate confirmation banner, and open WhatsApp with the same message.
             setTimeout(function () {
