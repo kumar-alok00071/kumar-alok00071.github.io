@@ -1514,7 +1514,12 @@ html.dark .form-field textarea {
     .form-grid-2 {
         grid-template-columns: 1fr;
     }
-    .contact-panel {
+    .contact-form-card {
+        padding: 20px;
+    }
+}
+
+.contact-panel {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 16px;
