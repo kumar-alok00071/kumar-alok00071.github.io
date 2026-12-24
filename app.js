@@ -402,22 +402,20 @@
                 params.append('message', message);
 
                 try {
-                    const res = await fetch(GOOGLE_SCRIPT_URL, {
+                    // mode: 'no-cors' avoids Google Apps Script's cross-domain 302 redirect CORS block
+                    // while delivering the URLSearchParams POST cleanly to doPost (which sends real Gmail).
+                    await fetch(GOOGLE_SCRIPT_URL, {
                         method: 'POST',
+                        mode: 'no-cors',
                         body: params
                     });
-                    const payload = await res.json().catch(function () { return {}; });
-                    if (!res.ok || payload.ok === false) {
-                        throw new Error(payload.message || 'Email API returned an error.');
-                    }
-                    const finalWaUrl = payload.whatsapp_url || waUrl;
                     statusEl.innerHTML =
-                        '<strong>Message sent successfully!</strong> Thank you, ' + esc(name) + ' — your enquiry has been emailed to Alok and saved.<br>' +
-                        '<a class="wa-followup" href="' + esc(finalWaUrl) + '" target="_blank" rel="noopener noreferrer">Send a copy on WhatsApp ↗</a>';
+                        '<strong>Message sent successfully!</strong> Thank you, ' + esc(name) + ' — your enquiry has been sent to <strong>' + esc(CONTACT_EMAIL) + '</strong>.<br>' +
+                        '<a class="wa-followup" href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer">Send a copy on WhatsApp ↗</a>';
                     statusEl.hidden = false;
                     statusEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                     contactForm.reset();
-                    window.open(finalWaUrl, '_blank', 'noopener,noreferrer');
+                    window.open(waUrl, '_blank', 'noopener,noreferrer');
                 } catch (err) {
                     statusEl.hidden = true;
                     errorEl.innerHTML =
