@@ -263,7 +263,7 @@
         const CONTACT_EMAIL = 'kumar.alok00071@gmail.com';
         const WHATSAPP_NUMBER = '919315444804';
         // Live Google Apps Script API (saves backup to Google Sheets + emails kumar.alok00071@gmail.com + returns whatsapp_url)
-        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyTLdT1QYXaEt4gHRLVfx_JnhBg8tpq2i7rvpjPNyBS65ajJ2BurYhTwKSF8zzE3twZyg/exec';
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxXFqBT8YPeaYbEgFEkxOpvMamDa1oV6ILaW4xNw19y1hetDbz4CnYqj3f0_tE3aDIp-A/exec';
         // Optional: once your Laravel app is deployed, set this to e.g. 'https://your-domain.com/api/enquiries'
         const LARAVEL_API_URL = '';
         const statusEl = document.getElementById('form-status');
