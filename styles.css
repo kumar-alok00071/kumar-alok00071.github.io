@@ -1,4 +1,4 @@
-:root {
+﻿:root {
     color-scheme: light;
     --paper: #f7f8f5;
     --sidebar: #fbfcf9;
@@ -602,6 +602,8 @@ html.dark .nav-item.active {
 }
 
 .btn-sidebar {
+    gap: 6px;
+    white-space: nowrap;
     flex: 1;
     display: inline-flex;
     align-items: center;
