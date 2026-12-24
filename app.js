@@ -3,55 +3,51 @@
 
     const skillGroups = [
         {
-            category: 'Backend & APIs',
+            category: 'Backend — Advanced',
             icon: '</>',
             items: [
-                { name: 'PHP 8.3 & Laravel 12/13', desc: 'Routing, Eloquent ORM, Sanctum, Horizon queues, validation, mail, and middleware.' },
-                { name: 'NestJS & Express', desc: 'Modular TypeScript REST APIs, Drizzle/Prisma schemas, and background workers.' },
-                { name: 'Multi-tenant & RBAC', desc: 'Tenant isolation, SAML SSO, WebAuthn passkeys, permissions, and audit trails.' }
+                { name: 'PHP & Laravel', desc: '12+ years building web applications, RESTful APIs, Sanctum auth, Horizon queues, and Eloquent schemas.' },
+                { name: 'CodeIgniter & RESTful APIs', desc: 'Legacy maintenance, custom integrations, API design, and backend workflows.' }
             ]
         },
         {
-            category: 'Frontend & UI',
+            category: 'Frontend — Intermediate',
             icon: '▤',
             items: [
-                { name: 'Vue 3 & Inertia.js', desc: 'Interactive single-file components, Pinia state, and server-driven SPA workflows.' },
-                { name: 'Next.js 16 & React 19', desc: 'App Router architecture, TypeScript UIs, Radix primitives, and TanStack Query.' },
-                { name: 'Tailwind CSS & Vite', desc: 'Responsive layouts, dark mode, accessible design tokens, and fast builds.' }
+                { name: 'React.js, Next.js & Vue.js', desc: 'Interactive interfaces, Inertia.js SPA workflows, JavaScript, and jQuery integration.' },
+                { name: 'HTML5, CSS3, Bootstrap & Tailwind', desc: 'Responsive, accessible layouts with dark mode and clean design tokens.' }
             ]
         },
         {
-            category: 'AI & Automation',
+            category: 'AI Application Integration',
             icon: '✦',
             items: [
-                { name: 'LangGraph & LangChain', desc: 'Multi-agent orchestration pipelines and structured prompt workflows.' },
-                { name: 'RAG & Vector Search', desc: 'Pinecone and Qdrant retrieval over chunked knowledge documents.' },
-                { name: 'Evaluation & Queues', desc: 'Agent evaluation suites, BullMQ/Redis campaign processing, and voice workflows.' }
+                { name: 'OpenAI API & AI Features', desc: 'API-connected AI functionality, prompt engineering, and AI-assisted business workflows.' },
+                { name: 'Chatbots & Agent Concepts', desc: 'Conversational workflow design, RAG retrieval concepts, and calling-agent exploration.' }
             ]
         },
         {
-            category: 'Data & Cloud',
+            category: 'SaaS & Enterprise Systems',
             icon: '▣',
             items: [
-                { name: 'MySQL, PostgreSQL & SQLite', desc: 'Schema migrations, indexed queries, and lightweight embedded persistence.' },
-                { name: 'Elasticsearch & Redis', desc: 'Fast property/catalog search, caching, and pub/sub queues.' },
-                { name: 'AWS S3/SES & Ably', desc: 'Presigned uploads, transactional email, and real-time messaging.' }
+                { name: 'CRM, ERP & LMS', desc: 'Multi-tenant platforms, role-based access, approvals, invoicing, and executive reporting.' },
+                { name: 'Real Estate & eCommerce', desc: 'Property portals, inventory management, and business automation workflows.' }
             ]
         },
         {
-            category: 'Mobile & Desktop',
+            category: 'Database / Cloud / DevOps',
             icon: '↗',
             items: [
-                { name: 'Expo & React Native', desc: 'Companion mobile apps with background location and push notifications.' },
-                { name: 'Electron & Chrome MV3', desc: 'Desktop ERP packaging and Manifest V3 browser extensions.' }
+                { name: 'MySQL, AWS & DigitalOcean', desc: 'Relational database design, cloud hosting, S3/SES integrations, and server operations.' },
+                { name: 'Docker, Git, GitLab & cPanel/WHM', desc: 'Containerized workflows, version control, and deployment management.' }
             ]
         },
         {
-            category: 'Quality & Delivery',
+            category: 'Mobile & CMS',
             icon: '✓',
             items: [
-                { name: 'PHPUnit, Jest & Playwright', desc: 'Feature tests, unit coverage, and automated end-to-end browser checks.' },
-                { name: 'Observability & Git', desc: 'Laravel Pulse, Sentry monitoring, Docker setups, and clean Git workflows.' }
+                { name: 'React Native, Flutter & Android', desc: 'Cross-platform mobile application work integrated with backend APIs.' },
+                { name: 'WordPress, OpenCart, Shopify & Magento', desc: 'CMS customization, storefront delivery, and eCommerce platform support.' }
             ]
         }
     ];
