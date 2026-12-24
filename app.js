@@ -262,6 +262,9 @@
     if (contactForm) {
         const CONTACT_EMAIL = 'kumar.alok00071@gmail.com';
         const WHATSAPP_NUMBER = '919315444804';
+        // Optional: once your Laravel app is deployed, set this to e.g. 'https://your-domain.com/api/enquiries'
+        // to use your own Laravel backend API (DB save + SMTP email + backend WhatsApp URL) instead of FormSubmit.
+        const LARAVEL_API_URL = '';
         const statusEl = document.getElementById('form-status');
         const errorEl = document.getElementById('form-error');
         const submitBtn = document.getElementById('cf-submit');
@@ -311,35 +314,61 @@
             submitLabel.textContent = 'Sending email...';
 
             try {
-                const res = await fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        name: name,
-                        email: email,
-                        company: company || 'Not specified',
-                        opportunity: opportunity || 'Not specified',
-                        message: message,
-                        _subject: 'Portfolio Enquiry from ' + name + (company ? ' (' + company + ')' : ''),
-                        _template: 'table'
-                    })
-                });
-                const payload = await res.json().catch(function () { return {}; });
-                if (!res.ok) {
-                    throw new Error(payload.message || 'Email service returned an error.');
+                let finalWaUrl = waUrl;
+                if (LARAVEL_API_URL) {
+                    const res = await fetch(LARAVEL_API_URL, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            name: name,
+                            email: email,
+                            company: company || null,
+                            opportunity: opportunity || null,
+                            message: message,
+                            consent: true
+                        })
+                    });
+                    const payload = await res.json().catch(function () { return {}; });
+                    if (!res.ok) {
+                        throw new Error(payload.message || 'API returned an error.');
+                    }
+                    if (payload.whatsapp_url) {
+                        finalWaUrl = payload.whatsapp_url;
+                    }
+                } else {
+                    const res = await fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            name: name,
+                            email: email,
+                            company: company || 'Not specified',
+                            opportunity: opportunity || 'Not specified',
+                            message: message,
+                            _subject: 'Portfolio Enquiry from ' + name + (company ? ' (' + company + ')' : ''),
+                            _template: 'table'
+                        })
+                    });
+                    const payload = await res.json().catch(function () { return {}; });
+                    if (!res.ok) {
+                        throw new Error(payload.message || 'Email service returned an error.');
+                    }
                 }
 
                 statusEl.innerHTML =
                     '<strong>Email sent!</strong> Opening WhatsApp so you can send a direct copy too.<br>' +
-                    '<a class="wa-followup" href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer">Open WhatsApp now ↗</a>';
+                    '<a class="wa-followup" href="' + esc(finalWaUrl) + '" target="_blank" rel="noopener noreferrer">Open WhatsApp now ↗</a>';
                 statusEl.hidden = false;
                 contactForm.reset();
 
                 // Open WhatsApp right after email succeeds
-                window.open(waUrl, '_blank', 'noopener,noreferrer');
+                window.open(finalWaUrl, '_blank', 'noopener,noreferrer');
             } catch (err) {
                 errorEl.innerHTML =
                     'Could not reach the email service right now. You can still send directly via WhatsApp or email:<br>' +
