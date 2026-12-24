@@ -1,0 +1,12 @@
+name = "alok-portfolio-contact-api"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+CONTACT_EMAIL = "kumar.alok00071@gmail.com"
+ALLOWED_ORIGIN = "https://kumar-alok00071.github.io"
+FROM_EMAIL = "Portfolio Contact <onboarding@resend.dev>"
+
+# Set these two as encrypted secrets (NEVER commit values to Git):
+#   npx wrangler secret put RESEND_API_KEY
+#   npx wrangler secret put WHATSAPP_NUMBER
