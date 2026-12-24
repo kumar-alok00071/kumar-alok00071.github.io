@@ -6,48 +6,56 @@
             category: 'Backend — Advanced',
             icon: '</>',
             items: [
-                { name: 'PHP & Laravel', desc: '12+ years building web applications, RESTful APIs, Sanctum auth, Horizon queues, and Eloquent schemas.' },
-                { name: 'CodeIgniter & RESTful APIs', desc: 'Legacy maintenance, custom integrations, API design, and backend workflows.' }
+                { name: 'PHP', desc: 'Core backend engineering, strict typing, and enterprise architectures.' },
+                { name: 'Laravel', desc: 'Eloquent ORM, REST APIs, Sanctum, queues, validation, and testing.' },
+                { name: 'CodeIgniter', desc: 'Maintenance and modernization of legacy PHP web applications.' },
+                { name: 'RESTful APIs', desc: 'Structured JSON APIs with authentication, rate limiting, and integrations.' }
             ]
         },
         {
             category: 'Frontend — Intermediate',
             icon: '▤',
             items: [
-                { name: 'React.js, Next.js & Vue.js', desc: 'Interactive interfaces, Inertia.js SPA workflows, JavaScript, and jQuery integration.' },
-                { name: 'HTML5, CSS3, Bootstrap & Tailwind', desc: 'Responsive, accessible layouts with dark mode and clean design tokens.' }
+                { name: 'React.js', desc: 'Component-driven interfaces and API integration.' },
+                { name: 'Next.js', desc: 'App Router web applications, SSR, and SaaS dashboards.' },
+                { name: 'Vue.js', desc: 'Vue 3 Composition API, Inertia.js, and interactive UIs.' },
+                { name: 'JavaScript', desc: 'Client-side state, fetch workflows, and DOM accessibility.' },
+                { name: 'jQuery, HTML5, CSS3, Bootstrap & Tailwind', desc: 'Responsive layouts, dark mode, and cross-browser UI delivery.' }
             ]
         },
         {
             category: 'AI Application Integration',
             icon: '✦',
             items: [
-                { name: 'OpenAI API & AI Features', desc: 'API-connected AI functionality, prompt engineering, and AI-assisted business workflows.' },
-                { name: 'Chatbots & Agent Concepts', desc: 'Conversational workflow design, RAG retrieval concepts, and calling-agent exploration.' }
+                { name: 'OpenAI API Integration', desc: 'API-connected AI features and automated business workflows.' },
+                { name: 'Prompt Engineering', desc: 'Structured prompting for consistent domain workflows.' },
+                { name: 'Chatbot & Workflow Concepts', desc: 'Conversational workflows and AI-assisted follow-up initiatives.' }
             ]
         },
         {
-            category: 'SaaS & Enterprise Systems',
+            category: 'SaaS & Enterprise',
             icon: '▣',
             items: [
-                { name: 'CRM, ERP & LMS', desc: 'Multi-tenant platforms, role-based access, approvals, invoicing, and executive reporting.' },
-                { name: 'Real Estate & eCommerce', desc: 'Property portals, inventory management, and business automation workflows.' }
+                { name: 'CRM & ERP Systems', desc: 'Sales/purchase, inventory, approvals, invoicing, and reporting.' },
+                { name: 'LMS & Real-Estate Platforms', desc: 'Property portals, lead pipelines, and education management.' },
+                { name: 'eCommerce & Inventory Workflows', desc: 'Multi-module commerce and operational business automation.' }
             ]
         },
         {
             category: 'Database / Cloud / DevOps',
             icon: '↗',
             items: [
-                { name: 'MySQL, AWS & DigitalOcean', desc: 'Relational database design, cloud hosting, S3/SES integrations, and server operations.' },
-                { name: 'Docker, Git, GitLab & cPanel/WHM', desc: 'Containerized workflows, version control, and deployment management.' }
+                { name: 'MySQL & SQLite', desc: 'Relational modeling, migrations, indexing, and performance.' },
+                { name: 'AWS & DigitalOcean', desc: 'Cloud hosting, storage/email integrations, and deployments.' },
+                { name: 'Docker, Git, GitLab & cPanel/WHM', desc: 'Version control, containers, and server operations.' }
             ]
         },
         {
-            category: 'Mobile & CMS',
+            category: 'Mobile / CMS',
             icon: '✓',
             items: [
-                { name: 'React Native, Flutter & Android', desc: 'Cross-platform mobile application work integrated with backend APIs.' },
-                { name: 'WordPress, OpenCart, Shopify & Magento', desc: 'CMS customization, storefront delivery, and eCommerce platform support.' }
+                { name: 'React Native, Flutter & Android', desc: 'Mobile application development integrated with REST backends.' },
+                { name: 'WordPress, OpenCart, Shopify & Magento', desc: 'CMS customization, storefronts, and eCommerce delivery.' }
             ]
         }
     ];
