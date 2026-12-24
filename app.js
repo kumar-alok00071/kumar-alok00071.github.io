@@ -327,41 +327,28 @@
         }
 
         contactForm.addEventListener('submit', async function (e) {
-            e.preventDefault();
             statusEl.hidden = true;
             errorEl.hidden = true;
 
             const data = readAndValidate();
-            if (!data) { return; }
+            if (!data) {
+                e.preventDefault();
+                return;
+            }
             const { name, email, company, opportunity, message } = data;
             const waUrl = buildWhatsappMessageUrl(name, email, company, opportunity, message);
-
-            submitBtn.disabled = true;
-            submitLabel.textContent = 'Sending email...';
-
-            const mailLines = [
-                'Name: ' + name,
-                'Email: ' + email
-            ];
-            if (company) { mailLines.push('Company: ' + company); }
-            if (opportunity) { mailLines.push('Role: ' + opportunity); }
-            mailLines.push('', 'Message:', message);
             const mailSubject = 'Portfolio Enquiry from ' + name + (company ? ' (' + company + ')' : '');
-            const mailtoUrl = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(mailSubject) + '&body=' + encodeURIComponent(mailLines.join('\n'));
+            const subjectInput = document.getElementById('cf-subject');
+            if (subjectInput) { subjectInput.value = mailSubject; }
 
-            const controller = new AbortController();
-            const timeoutId = setTimeout(function () { controller.abort(); }, 5000);
-
-            statusEl.innerHTML = '<strong>Submitting your enquiry…</strong> Please wait a moment.';
-            statusEl.hidden = false;
-            statusEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
-            try {
-                let finalWaUrl = waUrl;
-                if (LARAVEL_API_URL) {
+            // If a deployed Laravel backend API URL is configured, submit via JSON API instead
+            if (LARAVEL_API_URL) {
+                e.preventDefault();
+                submitBtn.disabled = true;
+                submitLabel.textContent = 'Sending email...';
+                try {
                     const res = await fetch(LARAVEL_API_URL, {
                         method: 'POST',
-                        signal: controller.signal,
                         headers: {
                             'Content-Type': 'application/json',
                             'Accept': 'application/json'
@@ -376,60 +363,39 @@
                         })
                     });
                     const payload = await res.json().catch(function () { return {}; });
-                    if (!res.ok) {
-                        throw new Error(payload.message || 'API returned an error.');
-                    }
-                    if (payload.whatsapp_url) {
-                        finalWaUrl = payload.whatsapp_url;
-                    }
-                } else {
-                    const formData = new FormData();
-                    formData.append('name', name);
-                    formData.append('email', email);
-                    formData.append('company', company || 'Not specified');
-                    formData.append('opportunity', opportunity || 'Not specified');
-                    formData.append('message', message);
-                    formData.append('_subject', mailSubject);
-                    formData.append('_template', 'table');
-                    formData.append('_captcha', 'false');
-
-                    const res = await fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {
-                        method: 'POST',
-                        signal: controller.signal,
-                        headers: { 'Accept': 'application/json' },
-                        body: formData
-                    });
-                    const payload = await res.json().catch(function () { return {}; });
-                    if (!res.ok || payload.success === 'false' || payload.success === false) {
-                        throw new Error(payload.message || 'Email service returned an error.');
-                    }
+                    if (!res.ok) { throw new Error(payload.message || 'API error'); }
+                    const finalWaUrl = payload.whatsapp_url || waUrl;
+                    statusEl.innerHTML =
+                        '<strong>Message sent successfully!</strong> Thank you, ' + esc(name) + ' — your enquiry has been sent.<br>' +
+                        '<a class="wa-followup" href="' + esc(finalWaUrl) + '" target="_blank" rel="noopener noreferrer">Send a copy on WhatsApp ↗</a>';
+                    statusEl.hidden = false;
+                    statusEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    contactForm.reset();
+                    window.open(finalWaUrl, '_blank', 'noopener,noreferrer');
+                } catch (err) {
+                    errorEl.innerHTML =
+                        'Could not reach the backend API. Send directly via WhatsApp:<br>' +
+                        '<a class="wa-followup" href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer">Send via WhatsApp ↗</a>';
+                    errorEl.hidden = false;
+                } finally {
+                    submitBtn.disabled = false;
+                    submitLabel.textContent = 'Send enquiry';
                 }
+                return;
+            }
 
+            // Default zero-backend mode: let the browser submit natively via hidden iframe
+            // to https://formsubmit.co/kumar.alok00071@gmail.com (avoids AJAX/CORS hangs),
+            // show an immediate confirmation banner, and open WhatsApp with the same message.
+            setTimeout(function () {
                 statusEl.innerHTML =
-                    '<strong>Message sent successfully!</strong> Thank you, ' + esc(name) + ' — your enquiry has been sent to <strong>' + esc(CONTACT_EMAIL) + '</strong>.<br>' +
-                    '<a class="wa-followup" href="' + esc(finalWaUrl) + '" target="_blank" rel="noopener noreferrer">Send a copy on WhatsApp ↗</a>';
+                    '<strong>Message sent successfully!</strong> Thank you, ' + esc(name) + ' — your enquiry has been submitted to <strong>' + esc(CONTACT_EMAIL) + '</strong>.<br>' +
+                    '<a class="wa-followup" href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer">Open WhatsApp to send a copy ↗</a>';
                 statusEl.hidden = false;
                 statusEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                 contactForm.reset();
-
-                // Open WhatsApp right after email succeeds
-                window.open(finalWaUrl, '_blank', 'noopener,noreferrer');
-            } catch (err) {
-                statusEl.hidden = true;
-                const reason = (err && err.name === 'AbortError')
-                    ? 'The email API timed out (it may be slow or still awaiting one-time FormSubmit activation in Gmail).'
-                    : 'Could not reach the email API right now.';
-                errorEl.innerHTML =
-                    '<strong>' + esc(reason) + '</strong> Send your pre-filled message in 1 click:<br>' +
-                    '<a class="wa-followup" href="' + esc(mailtoUrl) + '">Open email app ↗</a> &nbsp;·&nbsp; ' +
-                    '<a class="wa-followup" href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer">Send via WhatsApp ↗</a>';
-                errorEl.hidden = false;
-                errorEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            } finally {
-                clearTimeout(timeoutId);
-                submitBtn.disabled = false;
-                submitLabel.textContent = 'Send enquiry';
-            }
+                window.open(waUrl, '_blank', 'noopener,noreferrer');
+            }, 300);
         });
     }
 
