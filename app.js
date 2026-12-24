@@ -187,11 +187,8 @@
             const cta = p.isSource ? 'View source code ↗' : 'Read showcase ↗';
             return (
                 '<article class="project-card">' +
-                    '<div class="project-banner">' +
-                        '<div class="p-ring p-ring-1" aria-hidden="true"></div>' +
-                        '<div class="p-ring p-ring-2" aria-hidden="true"></div>' +
-                        '<div class="p-glow" aria-hidden="true"></div>' +
-                        '<span class="p-icon" aria-hidden="true">' + icon + '</span>' +
+                    '<div class="project-banner has-cover">' +
+                        '<img class="project-cover" src="assets/projects/' + esc(p.repo) + '.svg" alt="' + esc(p.title) + ' project visual" loading="lazy" width="600" height="216">' +
                         '<span class="p-status">' + esc(p.status) + '</span>' +
                     '</div>' +
                     '<div class="project-body">' +

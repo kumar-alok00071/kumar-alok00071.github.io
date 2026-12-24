@@ -1,0 +1,33 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 216" width="600" height="216">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141e27"/>
+      <stop offset="100%" stop-color="#1f3340"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="62%" r="48%">
+      <stop offset="0%" stop-color="#a3e635" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#a3e635" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="216" fill="url(#bg)"/>
+  <rect width="600" height="216" fill="url(#glow)"/>
+  <g opacity="0.12" stroke="#ffffff" fill="none">
+    <circle cx="540" cy="18" r="95"/>
+    <circle cx="540" cy="18" r="145"/>
+  </g>
+  <line x1="365" y1="68" x2="445" y2="108" stroke="#a3e635" stroke-opacity="0.55" stroke-width="2"/>
+<line x1="445" y1="108" x2="528" y2="66" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="2"/>
+<line x1="445" y1="108" x2="526" y2="152" stroke="#a3e635" stroke-opacity="0.45" stroke-width="2"/>
+<line x1="365" y1="150" x2="445" y2="108" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+<circle cx="365" cy="68" r="18" fill="rgba(255,255,255,0.08)" stroke="#a3e635" stroke-width="2"/>
+<circle cx="365" cy="150" r="15" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+<circle cx="445" cy="108" r="24" fill="#a3e635" fill-opacity="0.22" stroke="#a3e635" stroke-width="2.5"/>
+<circle cx="445" cy="108" r="7" fill="#a3e635"/>
+<circle cx="528" cy="66" r="17" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8" stroke-width="2"/>
+<circle cx="526" cy="152" r="16" fill="rgba(255,255,255,0.08)" stroke="#a3e635" stroke-opacity="0.7" stroke-width="2"/>
+  <rect x="28" y="34" width="112" height="26" rx="13" fill="rgba(255,255,255,0.09)" stroke="rgba(255,255,255,0.16)"/>
+  <text x="84" y="51" fill="#a3e635" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.4" text-anchor="middle">MESSAGING</text>
+  <text x="28" y="102" fill="#ffffff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700">WhatsApp · BullMQ</text>
+  <text x="28" y="128" fill="rgba(255,255,255,0.62)" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5">AI &amp; Automation</text>
+  <rect x="28" y="152" width="44" height="4" rx="2" fill="#a3e635"/>
+</svg>

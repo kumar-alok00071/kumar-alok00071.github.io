@@ -1,0 +1,30 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 216" width="600" height="216">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141e27"/>
+      <stop offset="100%" stop-color="#1f3340"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="62%" r="48%">
+      <stop offset="0%" stop-color="#a3e635" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#a3e635" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="216" fill="url(#bg)"/>
+  <rect width="600" height="216" fill="url(#glow)"/>
+  <g opacity="0.12" stroke="#ffffff" fill="none">
+    <circle cx="540" cy="18" r="95"/>
+    <circle cx="540" cy="18" r="145"/>
+  </g>
+  <rect x="336" y="42" width="170" height="44" rx="14" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.16)"/>
+<rect x="352" y="57" width="110" height="7" rx="3.5" fill="rgba(255,255,255,0.5)"/>
+<rect x="352" y="70" width="76" height="6" rx="3" fill="rgba(255,255,255,0.28)"/>
+<rect x="384" y="98" width="174" height="46" rx="14" fill="#a3e635" fill-opacity="0.2" stroke="#a3e635" stroke-opacity="0.65"/>
+<rect x="400" y="113" width="128" height="7" rx="3.5" fill="#a3e635"/>
+<rect x="400" y="126" width="90" height="6" rx="3" fill="rgba(255,255,255,0.5)"/>
+<rect x="336" y="154" width="130" height="26" rx="13" fill="rgba(255,255,255,0.06)" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <rect x="28" y="34" width="112" height="26" rx="13" fill="rgba(255,255,255,0.09)" stroke="rgba(255,255,255,0.16)"/>
+  <text x="84" y="51" fill="#a3e635" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.4" text-anchor="middle">AI CHAT</text>
+  <text x="28" y="102" fill="#ffffff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700">Traces · Benchmarks</text>
+  <text x="28" y="128" fill="rgba(255,255,255,0.62)" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5">AI &amp; Automation</text>
+  <rect x="28" y="152" width="44" height="4" rx="2" fill="#a3e635"/>
+</svg>

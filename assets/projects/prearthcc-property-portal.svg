@@ -1,0 +1,30 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 216" width="600" height="216">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d1f29"/>
+      <stop offset="100%" stop-color="#2a2e3f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="62%" r="48%">
+      <stop offset="0%" stop-color="#d4f36a" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#d4f36a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="216" fill="url(#bg)"/>
+  <rect width="600" height="216" fill="url(#glow)"/>
+  <g opacity="0.12" stroke="#ffffff" fill="none">
+    <circle cx="540" cy="18" r="95"/>
+    <circle cx="540" cy="18" r="145"/>
+  </g>
+  <rect x="330" y="34" width="230" height="148" rx="14" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.14)"/>
+<path d="M330 120 Q410 70 465 118 T560 88" fill="none" stroke="#d4f36a" stroke-opacity="0.7" stroke-width="2.5" stroke-dasharray="6 5"/>
+<path d="M350 158 Q440 130 550 146" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+<circle cx="395" cy="96" r="10" fill="#c084fc" stroke="#141e27" stroke-width="3"/>
+<circle cx="486" cy="116" r="14" fill="#d4f36a" fill-opacity="0.25" stroke="#d4f36a" stroke-width="2.5"/>
+<circle cx="486" cy="116" r="5" fill="#d4f36a"/>
+<circle cx="526" cy="72" r="9" fill="#c084fc" opacity="0.85"/>
+  <rect x="28" y="34" width="112" height="26" rx="13" fill="rgba(255,255,255,0.09)" stroke="rgba(255,255,255,0.16)"/>
+  <text x="84" y="51" fill="#d4f36a" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.4" text-anchor="middle">PROPERTY HUB</text>
+  <text x="28" y="102" fill="#ffffff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700">Elasticsearch · Ably</text>
+  <text x="28" y="128" fill="rgba(255,255,255,0.62)" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5">Real Estate &amp; CRM</text>
+  <rect x="28" y="152" width="44" height="4" rx="2" fill="#d4f36a"/>
+</svg>

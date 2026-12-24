@@ -1,0 +1,26 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 216" width="600" height="216">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1b221e"/>
+      <stop offset="100%" stop-color="#2a372c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="62%" r="48%">
+      <stop offset="0%" stop-color="#d4f36a" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#d4f36a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="216" fill="url(#bg)"/>
+  <rect width="600" height="216" fill="url(#glow)"/>
+  <g opacity="0.12" stroke="#ffffff" fill="none">
+    <circle cx="540" cy="18" r="95"/>
+    <circle cx="540" cy="18" r="145"/>
+  </g>
+  <path d="M446 38 L512 64 L512 114 C512 149 484 172 446 184 C408 172 380 149 380 114 L380 64 Z" fill="#d4f36a" fill-opacity="0.14" stroke="#d4f36a" stroke-width="2.5"/>
+<path d="M422 112 L438 128 L472 92" fill="none" stroke="#d4f36a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="446" cy="110" r="68" fill="none" stroke="#fbbf24" stroke-opacity="0.25" stroke-dasharray="6 6"/>
+  <rect x="28" y="34" width="112" height="26" rx="13" fill="rgba(255,255,255,0.09)" stroke="rgba(255,255,255,0.16)"/>
+  <text x="84" y="51" fill="#d4f36a" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.4" text-anchor="middle">PLATFORM CORE</text>
+  <text x="28" y="102" fill="#ffffff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700">SAML · WebAuthn · RBAC</text>
+  <text x="28" y="128" fill="rgba(255,255,255,0.62)" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5">Enterprise ERP &amp; SaaS</text>
+  <rect x="28" y="152" width="44" height="4" rx="2" fill="#d4f36a"/>
+</svg>
