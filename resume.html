@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="stylesheet" href="styles.css?v=15">
     <style>
         .resume-topbar {
             position: sticky;
@@ -210,7 +210,13 @@
             color: var(--ink-soft);
         }
         @media (max-width: 680px) {
+            .resume-topbar-inner { padding: 12px 16px; }
+            .resume-main { padding: 24px 16px 48px; }
+            .resume-header { flex-direction: column; align-items: flex-start; gap: 16px; }
             .resume-skills-grid { grid-template-columns: 1fr; }
+            .resume-card { padding: 15px 16px; }
+            .resume-pdf-note { flex-direction: column; align-items: stretch; }
+            .resume-pdf-note .resume-btn { justify-content: center; }
         }
         @media print {
             .resume-topbar, .resume-pdf-note { display: none !important; }
