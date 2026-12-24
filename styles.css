@@ -971,6 +971,33 @@ html.dark .check-sage { color: var(--accent); }
     border: 1px solid var(--border);
     border-radius: 16px;
     padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.toolkit-repos {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 16px;
+}
+
+.toolkit-repos a {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    color: var(--olive);
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.toolkit-repos a:hover {
+    background: var(--soft);
+    color: var(--ink);
 }
 
 .toolkit-top {

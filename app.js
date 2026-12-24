@@ -5,6 +5,11 @@
         {
             category: 'Backend — Advanced',
             icon: '</>',
+            repos: [
+                { label: 'alok-kumar-portfolio', slug: 'alok-kumar-portfolio' },
+                { label: 'enterprise-saas-hrms', slug: 'enterprise-saas-hrms' },
+                { label: 'webx-one-erp', slug: 'webx-one-erp' }
+            ],
             items: [
                 { name: 'PHP', desc: 'Core backend engineering, strict typing, and enterprise architectures.' },
                 { name: 'Laravel', desc: 'Eloquent ORM, REST APIs, Sanctum, queues, validation, and testing.' },
@@ -15,6 +20,11 @@
         {
             category: 'Frontend — Intermediate',
             icon: '▤',
+            repos: [
+                { label: 'kumar-alok00071.github.io', slug: 'kumar-alok00071.github.io' },
+                { label: 'realtyhub-crm-suite', slug: 'realtyhub-crm-suite' },
+                { label: 'prearthcc-property-portal', slug: 'prearthcc-property-portal' }
+            ],
             items: [
                 { name: 'React.js', desc: 'Component-driven interfaces and API integration.' },
                 { name: 'Next.js', desc: 'App Router web applications, SSR, and SaaS dashboards.' },
@@ -26,6 +36,11 @@
         {
             category: 'AI Application Integration',
             icon: '✦',
+            repos: [
+                { label: 'autonomous-sdlc-platform', slug: 'autonomous-sdlc-platform' },
+                { label: 'vaani-ai-calling-agent', slug: 'vaani-ai-calling-agent' },
+                { label: 'hiastro-ai-consultation', slug: 'hiastro-ai-consultation' }
+            ],
             items: [
                 { name: 'OpenAI API Integration', desc: 'API-connected AI features and automated business workflows.' },
                 { name: 'Prompt Engineering', desc: 'Structured prompting for consistent domain workflows.' },
@@ -35,6 +50,11 @@
         {
             category: 'SaaS & Enterprise',
             icon: '▣',
+            repos: [
+                { label: 'webx-enterprise-core', slug: 'webx-enterprise-core' },
+                { label: 'flipbob-procurement-imei-erp', slug: 'flipbob-procurement-imei-erp' },
+                { label: 'saleslay-lead-reactivation-saas', slug: 'saleslay-lead-reactivation-saas' }
+            ],
             items: [
                 { name: 'CRM & ERP Systems', desc: 'Sales/purchase, inventory, approvals, invoicing, and reporting.' },
                 { name: 'LMS & Real-Estate Platforms', desc: 'Property portals, lead pipelines, and education management.' },
@@ -44,6 +64,10 @@
         {
             category: 'Database / Cloud / DevOps',
             icon: '↗',
+            repos: [
+                { label: 'nexus-erp-architecture-demo', slug: 'nexus-erp-architecture-demo' },
+                { label: 'webx-cms-website-builder', slug: 'webx-cms-website-builder' }
+            ],
             items: [
                 { name: 'MySQL & SQLite', desc: 'Relational modeling, migrations, indexing, and performance.' },
                 { name: 'AWS & DigitalOcean', desc: 'Cloud hosting, storage/email integrations, and deployments.' },
@@ -53,6 +77,10 @@
         {
             category: 'Mobile / CMS',
             icon: '✓',
+            repos: [
+                { label: 'ride-pool-web-and-mobile', slug: 'ride-pool-web-and-mobile' },
+                { label: 'danduri-onway-ride', slug: 'danduri-onway-ride' }
+            ],
             items: [
                 { name: 'React Native, Flutter & Android', desc: 'Mobile application development integrated with REST backends.' },
                 { name: 'WordPress, OpenCart, Shopify & Magento', desc: 'CMS customization, storefronts, and eCommerce delivery.' }
@@ -103,6 +131,11 @@
         const itemsHtml = group.items.map(function (it) {
             return '<li><strong>' + esc(it.name) + '</strong><span>' + esc(it.desc) + '</span></li>';
         }).join('');
+        const reposHtml = (group.repos && group.repos.length)
+            ? '<div class="toolkit-repos">' + group.repos.map(function (r) {
+                return '<a href="https://github.com/' + GITHUB_USER + '/' + esc(r.slug) + '" target="_blank" rel="noopener noreferrer">' + esc(r.label) + ' ↗</a>';
+            }).join('') + '</div>'
+            : '';
         return (
             '<article class="toolkit-card' + (idx === 0 ? ' featured' : '') + '">' +
                 '<div class="toolkit-top">' +
@@ -111,6 +144,7 @@
                 '</div>' +
                 '<h3>' + esc(group.category) + '</h3>' +
                 '<ul>' + itemsHtml + '</ul>' +
+                reposHtml +
             '</article>'
         );
     }).join('');
