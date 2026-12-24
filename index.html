@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alok Kumar — Full Stack Developer &amp; AI Application Developer</title>
+    <meta name="description" content="Developer portfolio of Alok Kumar — Full Stack Developer and AI Application Developer based in India, open to full-time remote opportunities with Australian companies.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('portfolio-theme');
+                if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Mobile header -->
+    <header class="mobile-header">
+        <a href="#overview" class="brand">
+            <span class="brand-mark">AK</span>
+            <span class="brand-text">Alok Kumar</span>
+        </a>
+        <div class="mobile-actions">
+            <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle color theme" title="Toggle theme">
+                <span class="theme-icon" aria-hidden="true">◐</span>
+            </button>
+            <button type="button" class="icon-btn" id="menu-toggle" aria-expanded="false" aria-controls="sidebar" aria-label="Open navigation menu">
+                <span aria-hidden="true">☰</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <div class="layout">
+        <!-- Desktop & mobile sidebar -->
+        <aside class="sidebar" id="sidebar" aria-label="Portfolio navigation">
+            <div class="sidebar-top">
+                <a href="#overview" class="brand">
+                    <span class="brand-mark">AK</span>
+                    <div class="brand-copy">
+                        <strong>Alok Kumar</strong>
+                        <span>Full Stack · AI Dev</span>
+                    </div>
+                </a>
+                <button type="button" class="icon-btn mobile-close" id="menu-close" aria-label="Close navigation menu">×</button>
+            </div>
+
+            <nav class="nav">
+                <a href="#overview" class="nav-link active">Overview</a>
+                <a href="#projects" class="nav-link">Projects <span class="nav-count">26</span></a>
+                <a href="#skills" class="nav-link">Technical Stack</a>
+                <a href="#approach" class="nav-link">Engineering Approach</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="availability-pill">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span>Open to remote AU roles</span>
+                </div>
+                <div class="sidebar-links">
+                    <a href="https://github.com/kumar-alok00071" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    <a href="https://github.com/kumar-alok00071/alok-kumar-portfolio" target="_blank" rel="noopener noreferrer">Laravel Source ↗</a>
+                </div>
+                <button type="button" class="theme-toggle-btn" data-theme-toggle>
+                    <span class="theme-icon" aria-hidden="true">◐</span>
+                    <span id="theme-label">Switch theme</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main content -->
+        <main id="main-content" class="main">
+            <!-- Hero -->
+            <section id="overview" class="hero">
+                <p class="eyebrow">India-based · Full-time remote for Australian teams</p>
+                <h1>Thoughtful software.<br>Built for people.</h1>
+                <p class="hero-summary">
+                    I'm <strong>Alok Kumar</strong>, a Full Stack Developer and AI Application Developer.
+                    I build enterprise software, multi-tenant SaaS platforms, CRM/ERP systems, and AI-powered business workflows
+                    using <strong>Laravel</strong>, <strong>Vue 3</strong>, <strong>Next.js</strong>, and <strong>TypeScript</strong>.
+                </p>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn btn-primary">Explore 26 Projects</a>
+                    <a href="https://github.com/kumar-alok00071/alok-kumar-portfolio" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View Laravel Source ↗</a>
+                    <a href="https://github.com/kumar-alok00071" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub Profile ↗</a>
+                </div>
+
+                <div class="stats-grid" aria-label="Portfolio summary">
+                    <div class="stat-card">
+                        <strong>26</strong>
+                        <span>Public project showcases</span>
+                    </div>
+                    <div class="stat-card">
+                        <strong>Full Stack</strong>
+                        <span>Laravel · Vue 3 · Next.js</span>
+                    </div>
+                    <div class="stat-card">
+                        <strong>AI Systems</strong>
+                        <span>LangGraph · RAG · Voice</span>
+                    </div>
+                    <div class="stat-card">
+                        <strong>Remote AU</strong>
+                        <span>IST / AEST overlap ready</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects -->
+            <section id="projects" class="section">
+                <div class="section-header">
+                    <div>
+                        <p class="eyebrow">Selected Work</p>
+                        <h2>Project Showcase</h2>
+                        <p class="section-note">
+                            Public-safe documentation repositories containing project overviews, architecture summaries, and technology stacks.
+                            Proprietary source code and client data are intentionally withheld for confidentiality.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+                    <button type="button" class="filter-btn active" data-filter="All">All <span class="count" id="count-all">26</span></button>
+                    <button type="button" class="filter-btn" data-filter="AI & Automation">AI &amp; Automation</button>
+                    <button type="button" class="filter-btn" data-filter="Enterprise ERP & SaaS">Enterprise ERP &amp; SaaS</button>
+                    <button type="button" class="filter-btn" data-filter="Real Estate & CRM">Real Estate &amp; CRM</button>
+                    <button type="button" class="filter-btn" data-filter="Mobility & Commerce">Mobility &amp; Commerce</button>
+                    <button type="button" class="filter-btn" data-filter="EdTech & Health">EdTech &amp; Health</button>
+                    <button type="button" class="filter-btn" data-filter="Tools & Portfolio">Tools &amp; Portfolio</button>
+                </div>
+
+                <div class="search-row">
+                    <input type="search" id="project-search" class="search-input" placeholder="Search projects by name, domain, or stack (e.g. Laravel, Next.js, AI, Prisma)…" aria-label="Search projects">
+                </div>
+
+                <div class="projects-grid" id="projects-grid"></div>
+                <p class="empty-state" id="empty-state" hidden>No projects match your current filter or search term.</p>
+            </section>
+
+            <!-- Skills -->
+            <section id="skills" class="section">
+                <div class="section-header">
+                    <div>
+                        <p class="eyebrow">Capabilities</p>
+                        <h2>Technical Stack</h2>
+                    </div>
+                </div>
+                <div class="skills-grid">
+                    <article class="skill-card">
+                        <h3>Backend &amp; APIs</h3>
+                        <p>Scalable server architectures, REST APIs, multi-tenancy, RBAC, queues, and authentication.</p>
+                        <div class="tags">
+                            <span>PHP 8.3</span><span>Laravel 12/13</span><span>Sanctum</span><span>Horizon</span>
+                            <span>NestJS</span><span>Express</span><span>REST APIs</span><span>Zod</span>
+                        </div>
+                    </article>
+                    <article class="skill-card">
+                        <h3>Frontend &amp; UI</h3>
+                        <p>Responsive, accessible interfaces with modern component architecture and fast bundling.</p>
+                        <div class="tags">
+                            <span>Vue 3</span><span>Inertia.js</span><span>Pinia</span><span>Next.js 16</span>
+                            <span>React 19</span><span>TypeScript</span><span>Tailwind CSS</span><span>Vite</span>
+                        </div>
+                    </article>
+                    <article class="skill-card">
+                        <h3>AI &amp; Automation</h3>
+                        <p>Agent orchestration, knowledge retrieval, evaluation suites, and automated workflow pipelines.</p>
+                        <div class="tags">
+                            <span>LangGraph</span><span>LangChain</span><span>Pinecone</span><span>Qdrant</span>
+                            <span>RAG Pipelines</span><span>AI Voice Agents</span><span>BullMQ</span>
+                        </div>
+                    </article>
+                    <article class="skill-card">
+                        <h3>Data &amp; Cloud</h3>
+                        <p>Relational modeling, search indexing, object storage, caching, and cloud deployments.</p>
+                        <div class="tags">
+                            <span>MySQL</span><span>PostgreSQL</span><span>SQLite</span><span>Prisma</span>
+                            <span>Drizzle ORM</span><span>Redis</span><span>Elasticsearch</span><span>AWS S3/SES</span>
+                        </div>
+                    </article>
+                    <article class="skill-card">
+                        <h3>Mobile &amp; Desktop</h3>
+                        <p>Cross-platform extensions and companion clients sharing unified backend API contracts.</p>
+                        <div class="tags">
+                            <span>React Native</span><span>Expo</span><span>Electron</span><span>Chrome MV3</span>
+                        </div>
+                    </article>
+                    <article class="skill-card">
+                        <h3>Quality &amp; Delivery</h3>
+                        <p>Automated testing, observability, security-first defaults, and structured Git workflows.</p>
+                        <div class="tags">
+                            <span>PHPUnit</span><span>Playwright</span><span>Jest</span><span>Sentry</span>
+                            <span>Laravel Pulse</span><span>Docker</span><span>Git</span>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Approach -->
+            <section id="approach" class="section">
+                <div class="section-header">
+                    <div>
+                        <p class="eyebrow">How I Work</p>
+                        <h2>Engineering Approach</h2>
+                    </div>
+                </div>
+                <div class="approach-grid">
+                    <article class="approach-card">
+                        <span class="step-num">01</span>
+                        <h3>Architecture First</h3>
+                        <p>Clear domain modeling, multi-tenant data isolation, and maintainable modular structure before scaling features.</p>
+                    </article>
+                    <article class="approach-card">
+                        <span class="step-num">02</span>
+                        <h3>Security &amp; Confidentiality</h3>
+                        <p>Env-driven configuration, rate limiting, RBAC, audit logging, and strict separation of public docs from private source code.</p>
+                    </article>
+                    <article class="approach-card">
+                        <span class="step-num">03</span>
+                        <h3>Practical Reliability</h3>
+                        <p>Automated feature/E2E tests (PHPUnit, Jest, Playwright), clean documentation, and pragmatic performance tuning.</p>
+                    </article>
+                    <article class="approach-card">
+                        <span class="step-num">04</span>
+                        <h3>Remote-Ready Collaboration</h3>
+                        <p>Clear async written communication, structured Git history, and flexibility for overlapping Australian business hours.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Contact -->
+            <section id="contact" class="section contact-section">
+                <div class="contact-card">
+                    <p class="eyebrow">Get In Touch</p>
+                    <h2>Open to full-time remote opportunities</h2>
+                    <p>
+                        Based in India and actively exploring full-time remote roles with Australian companies
+                        (Full Stack Developer, Laravel / PHP Developer, Backend Engineer, SaaS &amp; AI Application Developer).
+                    </p>
+                    <div class="hero-actions">
+                        <a href="https://github.com/kumar-alok00071" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Connect on GitHub ↗</a>
+                        <a href="https://github.com/kumar-alok00071/alok-kumar-portfolio" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Inspect Laravel Portfolio Source ↗</a>
+                    </div>
+                    <p class="contact-footnote">
+                        This static showcase is hosted on GitHub Pages for fast public review. The companion Laravel 13 + Vue 3 repository includes the full validated SQLite-backed contact workflow, resume view, and XML sitemap.
+                    </p>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <span>© <span id="year"></span> Alok Kumar. Public-safe portfolio showcase.</span>
+                <span>Built with semantic HTML, CSS &amp; vanilla JS · Companion <a href="https://github.com/kumar-alok00071/alok-kumar-portfolio" target="_blank" rel="noopener noreferrer">Laravel + Vue 3 source</a></span>
+            </footer>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
