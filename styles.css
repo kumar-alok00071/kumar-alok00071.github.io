@@ -121,8 +121,8 @@ a {
     border-color: transparent;
 }
 
-.theme-glyph::before { content: "â˜¾"; }
-html.dark .theme-glyph::before { content: "â˜€"; }
+.theme-glyph::before { content: "\263E"; }
+html.dark .theme-glyph::before { content: "\2600"; }
 
 .mobile-backdrop {
     position: fixed;
