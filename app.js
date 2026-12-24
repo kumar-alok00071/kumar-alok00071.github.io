@@ -350,7 +350,11 @@
             const mailtoUrl = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(mailSubject) + '&body=' + encodeURIComponent(mailLines.join('\n'));
 
             const controller = new AbortController();
-            const timeoutId = setTimeout(function () { controller.abort(); }, 10000);
+            const timeoutId = setTimeout(function () { controller.abort(); }, 5000);
+
+            statusEl.innerHTML = '<strong>Submitting your enquiry…</strong> Please wait a moment.';
+            statusEl.hidden = false;
+            statusEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
             try {
                 let finalWaUrl = waUrl;
@@ -379,23 +383,21 @@
                         finalWaUrl = payload.whatsapp_url;
                     }
                 } else {
+                    const formData = new FormData();
+                    formData.append('name', name);
+                    formData.append('email', email);
+                    formData.append('company', company || 'Not specified');
+                    formData.append('opportunity', opportunity || 'Not specified');
+                    formData.append('message', message);
+                    formData.append('_subject', mailSubject);
+                    formData.append('_template', 'table');
+                    formData.append('_captcha', 'false');
+
                     const res = await fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {
                         method: 'POST',
                         signal: controller.signal,
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Accept': 'application/json'
-                        },
-                        body: JSON.stringify({
-                            name: name,
-                            email: email,
-                            company: company || 'Not specified',
-                            opportunity: opportunity || 'Not specified',
-                            message: message,
-                            _subject: mailSubject,
-                            _template: 'table',
-                            _captcha: 'false'
-                        })
+                        headers: { 'Accept': 'application/json' },
+                        body: formData
                     });
                     const payload = await res.json().catch(function () { return {}; });
                     if (!res.ok || payload.success === 'false' || payload.success === false) {
@@ -404,22 +406,25 @@
                 }
 
                 statusEl.innerHTML =
-                    '<strong>Email sent!</strong> Opening WhatsApp so you can send a direct copy too.<br>' +
-                    '<a class="wa-followup" href="' + esc(finalWaUrl) + '" target="_blank" rel="noopener noreferrer">Open WhatsApp now ↗</a>';
+                    '<strong>Message sent successfully!</strong> Thank you, ' + esc(name) + ' — your enquiry has been sent to <strong>' + esc(CONTACT_EMAIL) + '</strong>.<br>' +
+                    '<a class="wa-followup" href="' + esc(finalWaUrl) + '" target="_blank" rel="noopener noreferrer">Send a copy on WhatsApp ↗</a>';
                 statusEl.hidden = false;
+                statusEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                 contactForm.reset();
 
                 // Open WhatsApp right after email succeeds
                 window.open(finalWaUrl, '_blank', 'noopener,noreferrer');
             } catch (err) {
+                statusEl.hidden = true;
                 const reason = (err && err.name === 'AbortError')
-                    ? 'The email service took too long to respond.'
-                    : 'Could not send via the email API right now.';
+                    ? 'The email API timed out (it may be slow or still awaiting one-time FormSubmit activation in Gmail).'
+                    : 'Could not reach the email API right now.';
                 errorEl.innerHTML =
-                    '<strong>' + esc(reason) + '</strong> Send your pre-filled message directly:<br>' +
+                    '<strong>' + esc(reason) + '</strong> Send your pre-filled message in 1 click:<br>' +
                     '<a class="wa-followup" href="' + esc(mailtoUrl) + '">Open email app ↗</a> &nbsp;·&nbsp; ' +
                     '<a class="wa-followup" href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer">Send via WhatsApp ↗</a>';
                 errorEl.hidden = false;
+                errorEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             } finally {
                 clearTimeout(timeoutId);
                 submitBtn.disabled = false;
