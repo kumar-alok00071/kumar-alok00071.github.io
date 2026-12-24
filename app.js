@@ -434,6 +434,29 @@
         });
     }
 
+    // Floating "Let's talk" button on right side
+    const letsTalkFab = document.getElementById('lets-talk-fab');
+    const contactSectionEl = document.getElementById('contact');
+    const contactFormEl = document.getElementById('contact-form');
+    if (letsTalkFab && contactSectionEl) {
+        letsTalkFab.addEventListener('click', function () {
+            const target = contactFormEl || contactSectionEl;
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(function () {
+                const nameInput = document.getElementById('cf-name');
+                if (nameInput) { nameInput.focus({ preventScroll: true }); }
+            }, 500);
+        });
+        if ('IntersectionObserver' in window) {
+            const fabObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    letsTalkFab.classList.toggle('is-hidden', entry.isIntersecting);
+                });
+            }, { threshold: 0.2 });
+            fabObserver.observe(contactSectionEl);
+        }
+    }
+
     document.getElementById('sidebar-year').textContent = new Date().getFullYear();
     document.getElementById('sidebar-project-count').textContent = String(projects.length).padStart(2, '0');
     renderPills();
