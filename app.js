@@ -272,12 +272,13 @@
         const submitLabel = document.getElementById('cf-submit-label');
         const whatsappBtn = document.getElementById('cf-whatsapp');
 
-        function buildWhatsappMessageUrl(name, email, company, opportunity, message) {
+        function buildWhatsappMessageUrl(name, email, phone, company, opportunity, message) {
             const waLines = [
                 'Hi Alok, new portfolio enquiry:',
                 'Name: ' + name,
                 'Email: ' + email
             ];
+            if (phone) { waLines.push('Phone: ' + phone); }
             if (company) { waLines.push('Company: ' + company); }
             if (opportunity) { waLines.push('Role: ' + opportunity); }
             waLines.push('', 'Message:', message);
@@ -287,6 +288,7 @@
         function readAndValidate() {
             const name = document.getElementById('cf-name').value.trim();
             const email = document.getElementById('cf-email').value.trim();
+            const phone = (document.getElementById('cf-phone') ? document.getElementById('cf-phone').value.trim() : '');
             const company = document.getElementById('cf-company').value.trim();
             const opportunity = document.getElementById('cf-opportunity').value.trim();
             const message = document.getElementById('cf-message').value.trim();
@@ -309,22 +311,7 @@
                 errorEl.hidden = false;
                 return null;
             }
-            return { name, email, company, opportunity, message };
-        }
-
-        if (whatsappBtn) {
-            whatsappBtn.addEventListener('click', function () {
-                statusEl.hidden = true;
-                errorEl.hidden = true;
-                const data = readAndValidate();
-                if (!data) { return; }
-                const waUrl = buildWhatsappMessageUrl(data.name, data.email, data.company, data.opportunity, data.message);
-                statusEl.innerHTML =
-                    '<strong>Opening WhatsApp</strong> with your enquiry message.<br>' +
-                    '<a class="wa-followup" href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer">Open WhatsApp again ↗</a>';
-                statusEl.hidden = false;
-                window.open(waUrl, '_blank', 'noopener,noreferrer');
-            });
+            return { name, email, phone, company, opportunity, message };
         }
 
         contactForm.addEventListener('submit', async function (e) {
@@ -336,8 +323,9 @@
                 e.preventDefault();
                 return;
             }
-            const { name, email, company, opportunity, message } = data;
-            const waUrl = buildWhatsappMessageUrl(name, email, company, opportunity, message);
+            const { name, email, phone, company, opportunity, message } = data;
+            const fullMessage = phone ? ('Phone / WhatsApp: ' + phone + '\n\n' + message) : message;
+            const waUrl = buildWhatsappMessageUrl(name, email, phone, company, opportunity, message);
             const mailSubject = 'Portfolio Enquiry from ' + name + (company ? ' (' + company + ')' : '');
             const subjectInput = document.getElementById('cf-subject');
             if (subjectInput) { subjectInput.value = mailSubject; }
@@ -346,7 +334,7 @@
             if (LARAVEL_API_URL) {
                 e.preventDefault();
                 submitBtn.disabled = true;
-                submitLabel.textContent = 'Sending email...';
+                submitLabel.textContent = 'Sending...';
                 try {
                     const res = await fetch(LARAVEL_API_URL, {
                         method: 'POST',
@@ -359,7 +347,7 @@
                             email: email,
                             company: company || null,
                             opportunity: opportunity || null,
-                            message: message,
+                            message: fullMessage,
                             consent: true
                         })
                     });
@@ -380,7 +368,7 @@
                     errorEl.hidden = false;
                 } finally {
                     submitBtn.disabled = false;
-                    submitLabel.textContent = 'Send enquiry';
+                    submitLabel.textContent = 'Send via Email & WhatsApp';
                 }
                 return;
             }
@@ -397,9 +385,10 @@
                 const params = new URLSearchParams();
                 params.append('name', name);
                 params.append('email', email);
+                params.append('phone', phone || 'Not specified');
                 params.append('company', company || 'Not specified');
                 params.append('opportunity', opportunity || 'Not specified');
-                params.append('message', message);
+                params.append('message', fullMessage);
 
                 try {
                     // mode: 'no-cors' avoids Google Apps Script's cross-domain 302 redirect CORS block
@@ -411,7 +400,7 @@
                     });
                     statusEl.innerHTML =
                         '<strong>Message sent successfully!</strong> Thank you, ' + esc(name) + ' — your enquiry has been sent to <strong>' + esc(CONTACT_EMAIL) + '</strong>.<br>' +
-                        '<a class="wa-followup" href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer">Send a copy on WhatsApp ↗</a>';
+                        '<a class="wa-followup" href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer">Open WhatsApp to send a copy ↗</a>';
                     statusEl.hidden = false;
                     statusEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                     contactForm.reset();
@@ -425,7 +414,7 @@
                     errorEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                 } finally {
                     submitBtn.disabled = false;
-                    submitLabel.textContent = 'Send enquiry';
+                    submitLabel.textContent = 'Send via Email & WhatsApp';
                 }
                 return;
             }
