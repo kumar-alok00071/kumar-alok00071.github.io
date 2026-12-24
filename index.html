@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=4">
+    <link rel="stylesheet" href="styles.css?v=5">
     <script>
         try {
             if (localStorage.getItem('portfolio-theme') === 'dark' ||
@@ -400,8 +400,12 @@
                                     <svg class="svg-ico-sm" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
                                     <span id="cf-submit-label">Send enquiry</span>
                                 </button>
-                                <span class="form-note">Sends to email first, then opens WhatsApp with your message.</span>
+                                <button id="cf-whatsapp" class="pill-btn whatsapp-btn" type="button">
+                                    <svg class="svg-ico-sm" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                                    <span>Send via WhatsApp</span>
+                                </button>
                             </div>
+                            <p class="form-note form-note-below">“Send enquiry” emails first then opens WhatsApp. “Send via WhatsApp” opens WhatsApp directly.</p>
                         </form>
                     </div>
                 </section>
@@ -420,6 +424,6 @@
         </main>
     </div>
 
-    <script src="app.js?v=4"></script>
+    <script src="app.js?v=5"></script>
 </body>
 </html>

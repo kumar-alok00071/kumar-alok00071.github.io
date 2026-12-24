@@ -269,37 +269,9 @@
         const errorEl = document.getElementById('form-error');
         const submitBtn = document.getElementById('cf-submit');
         const submitLabel = document.getElementById('cf-submit-label');
+        const whatsappBtn = document.getElementById('cf-whatsapp');
 
-        contactForm.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            statusEl.hidden = true;
-            errorEl.hidden = true;
-
-            const name = document.getElementById('cf-name').value.trim();
-            const email = document.getElementById('cf-email').value.trim();
-            const company = document.getElementById('cf-company').value.trim();
-            const opportunity = document.getElementById('cf-opportunity').value.trim();
-            const message = document.getElementById('cf-message').value.trim();
-            const honey = document.getElementById('cf-website').value.trim();
-            const consent = document.getElementById('cf-consent').checked;
-
-            if (honey) { return; }
-            if (!name || !email || !message) {
-                errorEl.textContent = 'Please fill in your name, work email, and message.';
-                errorEl.hidden = false;
-                return;
-            }
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-                errorEl.textContent = 'Please enter a valid work email address.';
-                errorEl.hidden = false;
-                return;
-            }
-            if (!consent) {
-                errorEl.textContent = 'Please tick the consent checkbox to proceed.';
-                errorEl.hidden = false;
-                return;
-            }
-
+        function buildWhatsappMessageUrl(name, email, company, opportunity, message) {
             const waLines = [
                 'Hi Alok, new portfolio enquiry:',
                 'Name: ' + name,
@@ -308,7 +280,61 @@
             if (company) { waLines.push('Company: ' + company); }
             if (opportunity) { waLines.push('Role: ' + opportunity); }
             waLines.push('', 'Message:', message);
-            const waUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(waLines.join('\n'));
+            return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(waLines.join('\n'));
+        }
+
+        function readAndValidate() {
+            const name = document.getElementById('cf-name').value.trim();
+            const email = document.getElementById('cf-email').value.trim();
+            const company = document.getElementById('cf-company').value.trim();
+            const opportunity = document.getElementById('cf-opportunity').value.trim();
+            const message = document.getElementById('cf-message').value.trim();
+            const honey = document.getElementById('cf-website').value.trim();
+            const consent = document.getElementById('cf-consent').checked;
+
+            if (honey) { return null; }
+            if (!name || !email || !message) {
+                errorEl.textContent = 'Please fill in your name, work email, and message.';
+                errorEl.hidden = false;
+                return null;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                errorEl.textContent = 'Please enter a valid work email address.';
+                errorEl.hidden = false;
+                return null;
+            }
+            if (!consent) {
+                errorEl.textContent = 'Please tick the consent checkbox to proceed.';
+                errorEl.hidden = false;
+                return null;
+            }
+            return { name, email, company, opportunity, message };
+        }
+
+        if (whatsappBtn) {
+            whatsappBtn.addEventListener('click', function () {
+                statusEl.hidden = true;
+                errorEl.hidden = true;
+                const data = readAndValidate();
+                if (!data) { return; }
+                const waUrl = buildWhatsappMessageUrl(data.name, data.email, data.company, data.opportunity, data.message);
+                statusEl.innerHTML =
+                    '<strong>Opening WhatsApp</strong> with your enquiry message.<br>' +
+                    '<a class="wa-followup" href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer">Open WhatsApp again ↗</a>';
+                statusEl.hidden = false;
+                window.open(waUrl, '_blank', 'noopener,noreferrer');
+            });
+        }
+
+        contactForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            statusEl.hidden = true;
+            errorEl.hidden = true;
+
+            const data = readAndValidate();
+            if (!data) { return; }
+            const { name, email, company, opportunity, message } = data;
+            const waUrl = buildWhatsappMessageUrl(name, email, company, opportunity, message);
 
             submitBtn.disabled = true;
             submitLabel.textContent = 'Sending email...';

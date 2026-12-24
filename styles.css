@@ -1,4 +1,4 @@
-﻿:root {
+:root {
     color-scheme: light;
     --paper: #f7f8f5;
     --sidebar: #fbfcf9;
@@ -1505,6 +1505,29 @@ html.dark .form-field textarea {
     cursor: not-allowed;
     transform: none;
 }
+.whatsapp-btn {
+    border: 1px solid rgba(34, 197, 94, 0.45);
+    background: rgba(34, 197, 94, 0.12);
+    color: #166534;
+    cursor: pointer;
+    font-family: inherit;
+    padding: 12px 20px;
+}
+.whatsapp-btn:hover {
+    background: rgba(34, 197, 94, 0.22);
+}
+html.dark .whatsapp-btn {
+    border-color: rgba(74, 222, 128, 0.4);
+    background: rgba(34, 197, 94, 0.15);
+    color: #86efac;
+}
+html.dark .whatsapp-btn:hover {
+    background: rgba(34, 197, 94, 0.25);
+}
+.form-note-below {
+    margin: 12px 0 0;
+}
+
 .form-note {
     font-size: 11.5px;
     color: var(--muted);
