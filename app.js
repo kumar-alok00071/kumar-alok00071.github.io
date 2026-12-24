@@ -339,11 +339,25 @@
             submitBtn.disabled = true;
             submitLabel.textContent = 'Sending email...';
 
+            const mailLines = [
+                'Name: ' + name,
+                'Email: ' + email
+            ];
+            if (company) { mailLines.push('Company: ' + company); }
+            if (opportunity) { mailLines.push('Role: ' + opportunity); }
+            mailLines.push('', 'Message:', message);
+            const mailSubject = 'Portfolio Enquiry from ' + name + (company ? ' (' + company + ')' : '');
+            const mailtoUrl = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(mailSubject) + '&body=' + encodeURIComponent(mailLines.join('\n'));
+
+            const controller = new AbortController();
+            const timeoutId = setTimeout(function () { controller.abort(); }, 10000);
+
             try {
                 let finalWaUrl = waUrl;
                 if (LARAVEL_API_URL) {
                     const res = await fetch(LARAVEL_API_URL, {
                         method: 'POST',
+                        signal: controller.signal,
                         headers: {
                             'Content-Type': 'application/json',
                             'Accept': 'application/json'
@@ -367,6 +381,7 @@
                 } else {
                     const res = await fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {
                         method: 'POST',
+                        signal: controller.signal,
                         headers: {
                             'Content-Type': 'application/json',
                             'Accept': 'application/json'
@@ -377,12 +392,13 @@
                             company: company || 'Not specified',
                             opportunity: opportunity || 'Not specified',
                             message: message,
-                            _subject: 'Portfolio Enquiry from ' + name + (company ? ' (' + company + ')' : ''),
-                            _template: 'table'
+                            _subject: mailSubject,
+                            _template: 'table',
+                            _captcha: 'false'
                         })
                     });
                     const payload = await res.json().catch(function () { return {}; });
-                    if (!res.ok) {
+                    if (!res.ok || payload.success === 'false' || payload.success === false) {
                         throw new Error(payload.message || 'Email service returned an error.');
                     }
                 }
@@ -396,11 +412,16 @@
                 // Open WhatsApp right after email succeeds
                 window.open(finalWaUrl, '_blank', 'noopener,noreferrer');
             } catch (err) {
+                const reason = (err && err.name === 'AbortError')
+                    ? 'The email service took too long to respond.'
+                    : 'Could not send via the email API right now.';
                 errorEl.innerHTML =
-                    'Could not reach the email service right now. You can still send directly via WhatsApp or email:<br>' +
+                    '<strong>' + esc(reason) + '</strong> Send your pre-filled message directly:<br>' +
+                    '<a class="wa-followup" href="' + esc(mailtoUrl) + '">Open email app ↗</a> &nbsp;·&nbsp; ' +
                     '<a class="wa-followup" href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer">Send via WhatsApp ↗</a>';
                 errorEl.hidden = false;
             } finally {
+                clearTimeout(timeoutId);
                 submitBtn.disabled = false;
                 submitLabel.textContent = 'Send enquiry';
             }
