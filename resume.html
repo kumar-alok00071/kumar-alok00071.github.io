@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f8f5">
+    <title>Resume — Alok Kumar | AI Solutions Architect &amp; Full Stack Developer</title>
+    <meta name="description" content="Resume of Alok Kumar — AI Solutions Architect, Full Stack Developer, SaaS, and Tech Lead with 12+ years of experience. Open to remote roles with Australian companies.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .resume-topbar {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            border-bottom: 1px solid var(--border);
+            background: color-mix(in srgb, var(--paper) 94%, transparent);
+            backdrop-filter: blur(14px);
+        }
+        .resume-topbar-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .resume-back {
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+        .resume-back:hover { color: var(--olive); }
+        .resume-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+        .resume-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 16px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--border-strong);
+            background: transparent;
+            color: var(--ink);
+            font-family: inherit;
+        }
+        .resume-btn:hover { background: var(--soft); }
+        .resume-btn.primary {
+            background: #18211f;
+            color: #ffffff;
+            border-color: transparent;
+        }
+        .resume-btn.primary:hover { background: #2a3832; }
+        html.dark .resume-btn.primary {
+            background: var(--accent);
+            color: #18211f;
+        }
+        .resume-main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 24px 64px;
+        }
+        .resume-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 24px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid var(--border-strong);
+        }
+        .resume-photo {
+            width: 88px;
+            height: 88px;
+            border-radius: 20px;
+            object-fit: cover;
+            object-position: top center;
+            border: 2px solid var(--accent);
+            flex-shrink: 0;
+        }
+        .resume-header h1 {
+            margin: 0;
+            font-size: clamp(1.8rem, 4vw, 2.35rem);
+            letter-spacing: -0.04em;
+        }
+        .resume-role {
+            margin: 6px 0 0;
+            font-size: 13.5px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--olive);
+        }
+        .resume-links {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 18px;
+            font-size: 12.5px;
+            color: var(--muted);
+        }
+        .resume-links a {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+        .resume-links a:hover { color: var(--ink); }
+        .resume-sec {
+            margin-top: 32px;
+        }
+        .resume-sec h2 {
+            margin: 0 0 12px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: var(--olive);
+        }
+        .resume-summary {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.75;
+            color: var(--ink-soft);
+        }
+        .resume-skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .resume-skill-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 16px;
+        }
+        .resume-skill-box strong {
+            display: block;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+        .resume-skill-box span {
+            font-size: 13px;
+            color: var(--ink-soft);
+        }
+        .resume-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin-bottom: 12px;
+        }
+        .resume-card-head {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+        }
+        .resume-card h3 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 600;
+        }
+        .resume-card-sub {
+            margin: 3px 0 0;
+            font-size: 12.5px;
+            color: var(--olive);
+            font-weight: 500;
+        }
+        .resume-card-date {
+            font-size: 12px;
+            color: var(--muted);
+        }
+        .resume-card p {
+            margin: 8px 0 0;
+            font-size: 13.5px;
+            line-height: 1.65;
+            color: var(--ink-soft);
+        }
+        .resume-card ul {
+            margin: 10px 0 0;
+            padding-left: 18px;
+            font-size: 13.5px;
+            line-height: 1.6;
+            color: var(--ink-soft);
+        }
+        .resume-card li { margin-bottom: 5px; }
+        .resume-pdf-note {
+            margin-top: 28px;
+            background: var(--soft);
+            border-radius: 14px;
+            padding: 16px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 13px;
+            color: var(--ink-soft);
+        }
+        @media (max-width: 680px) {
+            .resume-skills-grid { grid-template-columns: 1fr; }
+        }
+        @media print {
+            .resume-topbar, .resume-pdf-note { display: none !important; }
+            body { background: #ffffff !important; color: #111111 !important; }
+            .resume-main { padding: 0; max-width: 100%; }
+            .resume-card, .resume-skill-box { break-inside: avoid; border-color: #dddddd !important; background: #ffffff !important; }
+        }
+    </style>
+    <script>
+        try {
+            if (localStorage.getItem('portfolio-theme') === 'dark' ||
+                (!localStorage.getItem('portfolio-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            }
+        } catch (error) {}
+    </script>
+</head>
+<body>
+    <header class="resume-topbar">
+        <div class="resume-topbar-inner">
+            <a href="index.html" class="resume-back">← Back to portfolio</a>
+            <div class="resume-actions">
+                <a href="assets/Alok-Kumar-Australia-Remote-Software-Engineer-Resume.pdf" download="Alok-Kumar-Resume.pdf" class="resume-btn primary">⬇ Download Resume (PDF)</a>
+                <button type="button" class="resume-btn" onclick="window.print()">Print</button>
+                <button type="button" class="icon-circle" data-theme-toggle aria-label="Toggle color theme" style="width:36px;height:36px;">
+                    <span class="theme-glyph" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="resume-main">
+        <header class="resume-header">
+            <img src="assets/alok-kumar.jpg" alt="Alok Kumar portrait" class="resume-photo">
+            <div>
+                <h1>ALOK KUMAR</h1>
+                <p class="resume-role">AI Solutions Architect | Full Stack Developer | SaaS | Tech Lead</p>
+                <div class="resume-links">
+                    <span>New Delhi, India</span>
+                    <a href="mailto:kumar.alok00071@gmail.com">kumar.alok00071@gmail.com</a>
+                    <a href="https://github.com/kumar-alok00071" target="_blank" rel="noopener noreferrer">GitHub: kumar-alok00071</a>
+                    <a href="https://kumar-alok00071.github.io/" target="_blank" rel="noopener noreferrer">Portfolio</a>
+                </div>
+            </div>
+        </header>
+
+        <section class="resume-sec">
+            <h2>Professional Summary</h2>
+            <p class="resume-summary">
+                Senior Full-Stack Software Engineer and Technical Lead with 12+ years of professional experience across web applications,
+                SaaS products, enterprise systems, and business automation. Advanced in PHP/Laravel, with intermediate React/Next.js capability
+                and hands-on experience building AI-enabled applications through API integrations. Experienced in client requirement analysis,
+                backend and API development, application architecture, delivery coordination, and deployment. Has managed and coordinated teams of
+                5–10 people. Product and domain experience includes real estate portals and CRM, ERP, education/LMS, eCommerce, messaging, and
+                workflow automation. Based in India and seeking a full-time or part-time remote employee position with an Australia-based technology company.
+            </p>
+        </section>
+
+        <section class="resume-sec">
+            <h2>Technical Skills</h2>
+            <div class="resume-skills-grid">
+                <div class="resume-skill-box">
+                    <strong>Backend — Advanced</strong>
+                    <span>PHP, Laravel, CodeIgniter, RESTful APIs</span>
+                </div>
+                <div class="resume-skill-box">
+                    <strong>Frontend — Intermediate</strong>
+                    <span>React.js, Next.js, JavaScript, Vue.js, jQuery, HTML5, CSS3, Bootstrap, Tailwind CSS</span>
+                </div>
+                <div class="resume-skill-box">
+                    <strong>AI Application Integration</strong>
+                    <span>OpenAI API integration, API-connected AI features, prompt engineering, chatbot &amp; workflow concepts</span>
+                </div>
+                <div class="resume-skill-box">
+                    <strong>SaaS &amp; Enterprise</strong>
+                    <span>CRM, ERP, LMS, real-estate platforms, eCommerce, inventory &amp; business workflows</span>
+                </div>
+                <div class="resume-skill-box">
+                    <strong>Database / Cloud / DevOps</strong>
+                    <span>MySQL, AWS, DigitalOcean, Docker, Git, GitLab, cPanel/WHM</span>
+                </div>
+                <div class="resume-skill-box">
+                    <strong>Mobile / CMS</strong>
+                    <span>React Native, Flutter, Android, WordPress, OpenCart, Shopify, Magento</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="resume-sec">
+            <h2>Selected Projects</h2>
+            <article class="resume-card">
+                <h3>Real Estate Portal &amp; Property CRM</h3>
+                <p class="resume-card-sub">Client project / delivery experience</p>
+                <p>Property discovery, listings, lead follow-up, agent/broker workflows, and portal-to-CRM operations using PHP/Laravel, relational data, and REST APIs.</p>
+            </article>
+            <article class="resume-card">
+                <h3>Enterprise ERP &amp; Business Management Systems</h3>
+                <p class="resume-card-sub">Client solution development experience</p>
+                <p>Sales, purchase, inventory, finance workflows, approvals, reporting, and operational management (including packaging and corrugation ERP domains) using Laravel/PHP and MySQL.</p>
+            </article>
+            <article class="resume-card">
+                <h3>AI-Enabled Applications &amp; AI Calling Agent</h3>
+                <p class="resume-card-sub">AI application work / solution initiative</p>
+                <p>API-connected AI functionality using OpenAI integration, prompt design, and conversational workflow concepts, including calling-agent exploration for automated business follow-up.</p>
+            </article>
+            <article class="resume-card">
+                <h3>Business Automation &amp; SaaS Platforms</h3>
+                <p class="resume-card-sub">Product architecture / development initiatives</p>
+                <p>Modular SaaS and automation solutions across marketing operations, WhatsApp messaging, email/outreach workflows, education management, and executive KPI dashboards.</p>
+            </article>
+        </section>
+
+        <section class="resume-sec">
+            <h2>Professional Experience</h2>
+            <article class="resume-card">
+                <div class="resume-card-head">
+                    <div>
+                        <h3>Senior Full-Stack Developer | Technical Lead</h3>
+                        <p class="resume-card-sub">WebX Infotech · New Delhi, India · Full-time</p>
+                    </div>
+                    <span class="resume-card-date">Mar 2019 – Present</span>
+                </div>
+                <ul>
+                    <li>Lead and contribute to end-to-end development of custom web applications, SaaS platforms, CRM/ERP solutions, mobile applications, and enterprise software.</li>
+                    <li>Develop backend functionality and RESTful APIs using PHP/Laravel; contribute to frontend implementation and integration using JavaScript frameworks.</li>
+                    <li>Analyse client requirements and convert business needs into technical plans, application workflows, features, and delivery priorities.</li>
+                    <li>Build AI-enabled application functionality using APIs, including OpenAI integrations and AI-assisted workflows.</li>
+                    <li>Manage and coordinate development teams of 5–10 people, supporting task allocation, technical decisions, and delivery coordination.</li>
+                    <li>Support deployment and server operations, contributing to application quality, security, maintainability, and performance.</li>
+                </ul>
+            </article>
+
+            <article class="resume-card">
+                <div class="resume-card-head">
+                    <div>
+                        <h3>Full-Stack Developer</h3>
+                        <p class="resume-card-sub">Freelance · New Delhi, India</p>
+                    </div>
+                    <span class="resume-card-date">Jan 2017 – Feb 2019</span>
+                </div>
+                <ul>
+                    <li>Developed custom business websites and web applications with responsive, user-focused interfaces.</li>
+                    <li>Worked directly with clients to understand requirements, plan solutions, and manage project execution.</li>
+                    <li>Delivered web and mobile application work across the software development lifecycle.</li>
+                </ul>
+            </article>
+
+            <article class="resume-card">
+                <div class="resume-card-head">
+                    <div>
+                        <h3>Robotics Trainer &amp; Embedded Systems Developer</h3>
+                        <p class="resume-card-sub">Roboextreme India Pvt. Ltd. · New Delhi, India</p>
+                    </div>
+                    <span class="resume-card-date">Apr 2014 – Nov 2016</span>
+                </div>
+                <ul>
+                    <li>Delivered robotics and embedded-systems training, workshops, and technical sessions.</li>
+                    <li>Developed embedded and IoT-based learning projects and guided students in electronics and robotics.</li>
+                </ul>
+            </article>
+        </section>
+
+        <section class="resume-sec">
+            <h2>Education &amp; Credentials</h2>
+            <article class="resume-card">
+                <div class="resume-card-head">
+                    <div>
+                        <h3>Bachelor of Technology (B.Tech), Electronics Engineering</h3>
+                        <p class="resume-card-sub">West Bengal University of Technology, Kolkata, India</p>
+                    </div>
+                    <span class="resume-card-date">2008 – 2012</span>
+                </div>
+                <ul>
+                    <li>GATE M.Tech Qualified, 2013</li>
+                    <li>Certificate of Excellence — IIT-BHU Techfest, "ROBO-OPUS"</li>
+                </ul>
+            </article>
+        </section>
+
+        <section class="resume-sec">
+            <h2>Additional Information</h2>
+            <article class="resume-card">
+                <ul>
+                    <li><strong>Languages:</strong> English, Hindi</li>
+                    <li><strong>Work preference:</strong> Full-time / part-time remote employee, based in India, for an Australia-based employer.</li>
+                    <li><strong>Verified metrics:</strong> 12+ years of professional experience; team leadership/coordination of 5–10 people. Unverified project counts, user numbers, or quantified savings are not claimed.</li>
+                </ul>
+            </article>
+        </section>
+
+        <div class="resume-pdf-note">
+            <span>Prefer the original formatted PDF resume?</span>
+            <a href="assets/Alok-Kumar-Australia-Remote-Software-Engineer-Resume.pdf" download="Alok-Kumar-Resume.pdf" class="resume-btn primary">⬇ Download Resume PDF</a>
+        </div>
+    </main>
+
+    <script>
+        document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                document.documentElement.classList.toggle('dark');
+                try {
+                    localStorage.setItem('portfolio-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+                } catch (e) {}
+            });
+        });
+    </script>
+</body>
+</html>
