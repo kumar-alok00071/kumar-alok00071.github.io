@@ -257,6 +257,101 @@
         sections.forEach(function (s) { obs.observe(s); });
     }
 
+    // Contact form: send to Email first (FormSubmit.co), then open WhatsApp
+    const contactForm = document.getElementById('contact-form');
+    if (contactForm) {
+        const CONTACT_EMAIL = 'kumar.alok00071@gmail.com';
+        const WHATSAPP_NUMBER = '919315444804';
+        const statusEl = document.getElementById('form-status');
+        const errorEl = document.getElementById('form-error');
+        const submitBtn = document.getElementById('cf-submit');
+        const submitLabel = document.getElementById('cf-submit-label');
+
+        contactForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            statusEl.hidden = true;
+            errorEl.hidden = true;
+
+            const name = document.getElementById('cf-name').value.trim();
+            const email = document.getElementById('cf-email').value.trim();
+            const company = document.getElementById('cf-company').value.trim();
+            const opportunity = document.getElementById('cf-opportunity').value.trim();
+            const message = document.getElementById('cf-message').value.trim();
+            const honey = document.getElementById('cf-website').value.trim();
+            const consent = document.getElementById('cf-consent').checked;
+
+            if (honey) { return; }
+            if (!name || !email || !message) {
+                errorEl.textContent = 'Please fill in your name, work email, and message.';
+                errorEl.hidden = false;
+                return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                errorEl.textContent = 'Please enter a valid work email address.';
+                errorEl.hidden = false;
+                return;
+            }
+            if (!consent) {
+                errorEl.textContent = 'Please tick the consent checkbox to proceed.';
+                errorEl.hidden = false;
+                return;
+            }
+
+            const waLines = [
+                'Hi Alok, new portfolio enquiry:',
+                'Name: ' + name,
+                'Email: ' + email
+            ];
+            if (company) { waLines.push('Company: ' + company); }
+            if (opportunity) { waLines.push('Role: ' + opportunity); }
+            waLines.push('', 'Message:', message);
+            const waUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(waLines.join('\n'));
+
+            submitBtn.disabled = true;
+            submitLabel.textContent = 'Sending email...';
+
+            try {
+                const res = await fetch('https://formsubmit.co/ajax/' + CONTACT_EMAIL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        email: email,
+                        company: company || 'Not specified',
+                        opportunity: opportunity || 'Not specified',
+                        message: message,
+                        _subject: 'Portfolio Enquiry from ' + name + (company ? ' (' + company + ')' : ''),
+                        _template: 'table'
+                    })
+                });
+                const payload = await res.json().catch(function () { return {}; });
+                if (!res.ok) {
+                    throw new Error(payload.message || 'Email service returned an error.');
+                }
+
+                statusEl.innerHTML =
+                    '<strong>Email sent!</strong> Opening WhatsApp so you can send a direct copy too.<br>' +
+                    '<a class="wa-followup" href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer">Open WhatsApp now ↗</a>';
+                statusEl.hidden = false;
+                contactForm.reset();
+
+                // Open WhatsApp right after email succeeds
+                window.open(waUrl, '_blank', 'noopener,noreferrer');
+            } catch (err) {
+                errorEl.innerHTML =
+                    'Could not reach the email service right now. You can still send directly via WhatsApp or email:<br>' +
+                    '<a class="wa-followup" href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer">Send via WhatsApp ↗</a>';
+                errorEl.hidden = false;
+            } finally {
+                submitBtn.disabled = false;
+                submitLabel.textContent = 'Send enquiry';
+            }
+        });
+    }
+
     document.getElementById('sidebar-year').textContent = new Date().getFullYear();
     document.getElementById('sidebar-project-count').textContent = String(projects.length).padStart(2, '0');
     renderPills();
