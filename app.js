@@ -6,7 +6,7 @@
             category: 'Backend — Advanced',
             icon: '</>',
             repos: [
-                { label: 'alok-kumar-portfolio', slug: 'alok-kumar-portfolio' },
+                { label: 'enterprise-company-directory', slug: 'enterprise-company-directory' },
                 { label: 'enterprise-saas-hrms', slug: 'enterprise-saas-hrms' },
                 { label: 'webx-one-erp', slug: 'webx-one-erp' }
             ],
@@ -89,7 +89,7 @@
     ];
 
     const projects = [
-        { repo: 'alok-kumar-portfolio', title: 'Personal Portfolio Platform', category: 'Web application', status: 'Source Public', summary: 'Responsive developer portfolio with Vue 3 interface, Laravel 13 backend, light/dark themes, structured case studies, and SQLite-backed contact enquiries.', role: 'Design & full-stack implementation', technologies: ['Laravel 13', 'Vue 3', 'Tailwind CSS', 'SQLite', 'PHPUnit'], isSource: true },
+        { repo: 'kumar-alok00071.github.io', cover: 'alok-kumar-portfolio', title: 'Personal Portfolio Platform', category: 'Web application', status: 'Live Site', summary: 'Responsive developer portfolio with light/dark themes, custom SVG project covers, printable resume, PDF download, and Google Apps Script + WhatsApp contact workflow.', role: 'Design & full-stack implementation', technologies: ['Laravel 13', 'Vue 3', 'Tailwind CSS', 'HTML/CSS/JS'], isLive: true },
         { repo: 'autonomous-sdlc-platform', title: 'Autonomous SDLC Platform', category: 'AI & Automation', status: 'Showcase', summary: 'Next.js AI software engineering platform coordinating specialized AI agents across requirements, architecture, code generation, and testing.', role: 'Full-stack architecture & AI orchestration', technologies: ['Next.js', 'TypeScript', 'LangGraph', 'Pinecone', 'Prisma'] },
         { repo: 'vaani-ai-calling-agent', title: 'Vaani — AI Calling Agent Platform', category: 'AI & Automation', status: 'Showcase', summary: 'AI voice calling and automated enquiry SaaS with agent versioning, evaluation suites, knowledge bases, call campaigns, and booking widgets.', role: 'Full-stack & domain modeling', technologies: ['Laravel', 'Vue 3', 'Tailwind CSS', 'RAG', 'REST APIs'] },
         { repo: 'hiastro-ai-consultation', title: 'HiAstro — AI Consultation Platform', category: 'AI & Automation', status: 'Showcase', summary: 'AI-assisted consultation platform with structured chat sessions, reasoning traces, prompt benchmarking, and horoscope/kundli workflows.', role: 'Full-stack & AI evaluation', technologies: ['Laravel', 'Inertia.js', 'Vue 3', 'Tailwind CSS'] },
@@ -181,14 +181,14 @@
 
         emptyEl.hidden = filtered.length > 0;
         gridEl.innerHTML = filtered.map(function (p, i) {
-            const url = 'https://github.com/' + GITHUB_USER + '/' + p.repo;
+            const coverSlug = p.cover || p.repo;
+            const url = p.isLive ? ('https://kumar-alok00071.github.io/') : ('https://github.com/' + GITHUB_USER + '/' + p.repo);
             const tagsHtml = p.technologies.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('');
-            const icon = (i === 0 || p.isSource) ? '▤' : '</>';
-            const cta = p.isSource ? 'View source code ↗' : 'Read showcase ↗';
+            const cta = p.isLive ? 'View live portfolio ↗' : 'Read showcase ↗';
             return (
                 '<article class="project-card">' +
                     '<div class="project-banner has-cover">' +
-                        '<img class="project-cover" src="assets/projects/' + esc(p.repo) + '.svg" alt="' + esc(p.title) + ' project visual" loading="lazy" width="600" height="216">' +
+                        '<img class="project-cover" src="assets/projects/' + esc(coverSlug) + '.svg" alt="' + esc(p.title) + ' project visual" loading="lazy" width="600" height="216">' +
                         '<span class="p-status">' + esc(p.status) + '</span>' +
                     '</div>' +
                     '<div class="project-body">' +

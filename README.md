@@ -3,7 +3,6 @@
 A lightweight, zero-build static portfolio hosted via **GitHub Pages** for instant employer and recruiter review.
 
 - **Live site:** https://kumar-alok00071.github.io/
-- **Companion Laravel 13 + Vue 3 source code:** https://github.com/kumar-alok00071/alok-kumar-portfolio
 
 ## Features
 
