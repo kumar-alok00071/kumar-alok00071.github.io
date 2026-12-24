@@ -388,7 +388,7 @@
                 params.append('phone', phone || 'Not specified');
                 params.append('company', company || 'Not specified');
                 params.append('opportunity', opportunity || 'Not specified');
-                params.append('message', fullMessage);
+                params.append('message', message);
 
                 try {
                     // mode: 'no-cors' avoids Google Apps Script's cross-domain 302 redirect CORS block
